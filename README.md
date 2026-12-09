@@ -17,11 +17,54 @@ Después abre en el navegador la dirección que aparece en la terminal (normalme
 - Filtros combinados y ordenación de la lista.
 - Validación del formulario con mensajes en pantalla.
 - Panel de resumen que se actualiza solo.
-- Minijuegos: apuestas, ruleta, Flappy Bird y uno más.
+- Minijuegos: apuestas, ruleta, Flappy Bird y Memory Pixel.
 
 ## Cómo se usa
 
 (Por completar)
+
+## Minijuegos
+
+### Memory Pixel (Demian)
+
+Juego de memoria con cartas de estilo pixel art de 16 bits. Hay que encontrar todas las parejas con el menor número de movimientos y en el menor tiempo posible.
+
+**Cómo jugar**
+
+1. Abre `http://localhost:5173/memory.html` con el servidor de desarrollo en marcha.
+2. Elige un nivel: Fácil, Medio o Difícil.
+3. Pulsa una carta para darle la vuelta y después otra.
+4. Si las dos cartas son iguales, se quedan boca arriba con borde verde.
+5. Si no son iguales, se vuelven a tapar después de un momento.
+6. Cuando encuentras todas las parejas, el juego muestra los movimientos y el tiempo.
+7. Con el botón Reiniciar se reparten cartas nuevas.
+
+**Niveles**
+
+| Nivel | Cartas | Cómo se eligen las imágenes |
+|---|---|---|
+| Fácil | 12 (6 parejas) | Como máximo 2 objetos del mismo color |
+| Medio | 16 (8 parejas) | 8 objetos al azar |
+| Difícil | 16 (8 parejas) | Solo objetos de 2 colores, por ejemplo manzana, corazón y fresa, que se parecen mucho |
+
+Hay 32 objetos en 4 colores (rojo, amarillo, verde y azul), 8 de cada color.
+
+**Reglas que comprueba el juego**
+
+- No se puede pulsar dos veces la misma carta.
+- No se pueden abrir más cartas mientras se tapan dos cartas distintas.
+- Las cartas acertadas ya no se pueden volver a pulsar.
+- El tiempo empieza con la primera carta y se para al ganar.
+
+**Archivos**
+
+| Archivo | Qué contiene |
+|---|---|
+| `memory.html` | Página del juego: botones de nivel, marcador y 16 cartas |
+| `src/memory/memory.js` | Lógica del juego |
+| `src/memory/datos.js` | Lista de los 32 objetos con su nombre y color |
+| `src/memory/memory.css` | Estilo del juego |
+| `public/memory/` | Imágenes de los objetos y del reverso de la carta |
 
 ## Equipo y responsabilidades
 
@@ -31,7 +74,7 @@ Después abre en el navegador la dirección que aparece en la terminal (normalme
 | Neus | `neus` | Minijuego de apuestas |
 | Mark | `mark` | Minijuego Ruleta |
 | Khurt | `khurt` | Minijuego Flappy Bird |
-| Demian | `demian` | Minijuego (por decidir) |
+| Demian | `demian` | Minijuego Memory Pixel |
 
 ## Forma de trabajo
 
