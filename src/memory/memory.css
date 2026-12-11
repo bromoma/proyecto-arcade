@@ -1,23 +1,102 @@
 body {
+  min-height: 100vh;
   margin: 0;
-  font-family: Arial, sans-serif;
+  padding-bottom: 30px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  color: #f5f0ff;
   text-align: center;
+  background-color: #0d0b18;
+  background-image: radial-gradient(circle at top, #34205e, #0d0b18 70%);
+}
+
+h1 {
+  margin: 0;
+  padding: 35px 0 25px;
+  font-size: 30px;
+  color: #ffd23f;
+  text-shadow: 4px 4px 0 #b0400f, 8px 8px 0 #2a1240;
+}
+
+.memory-niveles {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.memory-nivel,
+#memory-reiniciar {
+  padding: 12px 18px;
+  font-family: inherit;
+  font-size: 12px;
+  color: #f5f0ff;
+  background-color: #3b2a6b;
+  border: 3px solid #160e2b;
+  border-radius: 4px;
+  box-shadow: 0 5px 0 #160e2b;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.memory-nivel:hover,
+#memory-reiniciar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #160e2b;
+}
+
+.memory-nivel:active,
+#memory-reiniciar:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #160e2b;
+}
+
+.memory-nivel-activo {
+  color: #2a1240;
+  background-color: #ffd23f;
+}
+
+.memory-marcador {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.memory-marcador p {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 12px;
+  background-color: #1b1433;
+  border: 3px solid #5b45a8;
+  border-radius: 4px;
 }
 
 .memory-tablero {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  width: 400px;
-  margin: 20px auto;
+  gap: 12px;
+  width: 396px;
+  margin: 25px auto;
+  padding: 20px;
+  background-color: #1b1433;
+  border: 4px solid #ffd23f;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px #160e2b, 0 0 40px rgba(255, 210, 63, 0.25);
 }
 
 .memory-carta {
-  width: 92px;
-  height: 92px;
+  width: 90px;
+  height: 90px;
   padding: 4px;
-  border: 2px solid #999999;
+  background-color: #2a1f4d;
+  border: 3px solid #160e2b;
+  border-radius: 6px;
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.memory-carta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 0 #160e2b;
 }
 
 .memory-carta img {
@@ -26,18 +105,28 @@ body {
 }
 
 .memory-girada {
-  border-color: #333333;
+  background-color: #3b2a6b;
+  border-color: #ffd23f;
+  box-shadow: 0 0 14px #ffd23f;
 }
 
 .memory-acertada {
-  border-color: green;
-}
-
-.memory-nivel-activo {
-  font-weight: bold;
-  background-color: #ffd23f;
+  background-color: #17402a;
+  border-color: #2ecc71;
+  box-shadow: 0 0 14px #2ecc71;
 }
 
 .oculta {
   display: none;
+}
+
+#memory-mensaje {
+  min-height: 20px;
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #ffd23f;
+}
+
+#memory-reiniciar {
+  background-color: #ff4f8b;
 }
