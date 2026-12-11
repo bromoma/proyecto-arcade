@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tide Turner</title>
+<meta name="claude:search" content="Tide Turner is a one-button arcade game in the flappy style. You steer a jellyfish through gaps in coral while gravity flips every few gates. Collect pearls for shields.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4f1f2;--ink:#10333f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081c26;--ink:#d8f3f1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081c26;--ink:#d8f3f1;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+h1{margin:0;font-size:1.6rem}
+p{margin:0 12px}
+canvas{height:calc(100% - 90px);max-width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:18px;touch-action:none;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Tide Turner</h1>
+<canvas id="c" width="400" height="600" tabindex="0" aria-label="Game area. Press space or tap to swim."></canvas>
+<p>Tap or press space to swim. Every 5 gates, the tide flips.</p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let y,v,g,gates,score,state='ready',shield,t=0,warn,last,best=0,safe;
+try{best=+localStorage.getItem('tide-best')||0}catch(e){}
+function reset(){y=300;v=0;g=1;gates=[];score=0;shield=0;warn=0;safe=0}
+reset();
+function tap(){
+  if(state==='over'){if(t-last<.6)return;reset();state='ready';return}
+  state='play';v=-330*g;
+}
+c.addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)tap()}});
+function end(){state='over';last=t;if(score>best){best=score;try{localStorage.setItem('tide-best',best)}catch(e){}}}
+function hit(){
+  if(safe>0)return;
+  if(shield){shield=0;safe=1.2;v=-200*g}else end();
+}
+function update(dt){
+  t+=dt;
+  if(state!=='play')return;
+  safe-=dt;
+  if(warn>0){warn-=dt;if(warn<=0){g=-g;v=0;safe=Math.max(safe,.5)}}
+  v+=900*g*dt;y+=v*dt;
+  const speed=150+Math.min(score,30)*3;
+  const tail=gates[gates.length-1];
+  if(!tail||tail.x<400-230){
+    const gap=Math.max(140,180-score*2);
+    const prev=tail?tail.top:200;
+    const top=Math.max(60,Math.min(540-gap,prev+(Math.random()-.5)*220));
+    gates.push({x:420,top,gap,pearl:Math.random()<.25});
+  }
+  for(const o of gates){
+    o.x-=speed*dt;
+    if(o.x<114&&o.x+60>86&&(y-13<o.top||y+13>o.top+o.gap))hit();
+    if(o.pearl&&Math.hypot(o.x+30-100,o.top+o.gap/2-y)<28){o.pearl=false;shield=1}
+    if(!o.done&&o.x+60<86){o.done=true;score++;if(score%5===0)warn=1.2}
+  }
+  gates=gates.filter(o=>o.x>-70);
+  if(y<13||y>587){y=Math.max(13,Math.min(587,y));v=-250*g;if(y<300)v=250;else v=-250;hit()}
+}
+function circle(a,b,r,col){x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+function coral(a,from,h,tip){
+  x.fillStyle=g>0?'#ff7a6b':'#b88cff';
+  x.beginPath();x.roundRect(a+6,from,48,h,14);x.fill();
+  for(let i=0;i<3;i++)circle(a+12+i*18,tip,13,x.fillStyle);
+}
+function text(s,b,size){x.font=`600 ${size}px Fredoka,system-ui`;x.textAlign='center';x.fillStyle='#fff';x.fillText(s,200,b)}
+function draw(){
+  const sky=x.createLinearGradient(0,0,0,600);
+  sky.addColorStop(0,g>0?'#1d7f95':'#2b1c55');sky.addColorStop(1,g>0?'#0a2f45':'#8a3f78');
+  x.fillStyle=sky;x.fillRect(0,0,400,600);
+  for(let i=0;i<18;i++){
+    const by=((i*97-t*25*g)%600+600)%600;
+    circle((i*143-t*20%400+800)%400,by,2+i%3,'#ffffff30');
+  }
+  for(const o of gates){
+    coral(o.x,-20,o.top+20,o.top-12);
+    coral(o.x,o.top+o.gap,620-o.top-o.gap,o.top+o.gap+12);
+    if(o.pearl){circle(o.x+30,o.top+o.gap/2,11,'#fff4cf');circle(o.x+26,o.top+o.gap/2-4,3,'#fff')}
+  }
+  x.save();x.translate(100,state==='ready'?y+Math.sin(t*3)*6:y);x.scale(1,g);
+  x.globalAlpha=safe>0&&Math.sin(t*30)>0?.4:1;
+  x.strokeStyle='#ffc9e3';x.lineWidth=3;x.lineCap='round';
+  for(let i=-1;i<2;i++){x.beginPath();x.moveTo(i*9,3);x.quadraticCurveTo(i*9+Math.sin(t*10+i)*7,14,i*9,24);x.stroke()}
+  x.fillStyle='#ffa8d2';x.beginPath();x.arc(0,2,18,Math.PI,0);x.closePath();x.fill();
+  circle(3,-5,3,'#10333f');circle(12,-5,3,'#10333f');
+  x.restore();x.globalAlpha=1;
+  if(shield){x.strokeStyle='#fff4cf';x.lineWidth=2;x.beginPath();x.arc(100,y,27,0,7);x.stroke()}
+  text(score,70,52);
+  if(warn>0)text(g>0?'Tide turning: you’ll fall up':'Tide turning: you’ll fall down',130,22);
+  if(state==='ready'){text('Tap to swim',220,34);text('Pearls give you a shield',255,18)}
+  if(state==='over'){x.fillStyle='#0009';x.fillRect(0,0,400,600);text('Washed up',260,44);text(`Score ${score}, best ${best}`,305,24);text('Tap to try again',350,20)}
+}
+let prev=performance.now();
+(function loop(now){
+  const dt=Math.min((now-prev)/1000||0,.033);prev=now;
+  update(dt);draw();requestAnimationFrame(loop);
+})(prev);
+</script>
+</body>
+</html>
