@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Pixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <h1>MEMORY PIXEL</h1>
+
+    <div class="memory-niveles">
+      <button id="memory-facil" class="memory-nivel memory-nivel-activo">Fácil</button>
+      <button id="memory-medio" class="memory-nivel">Medio</button>
+      <button id="memory-dificil" class="memory-nivel">Difícil</button>
+    </div>
+
+    <div class="memory-marcador">
+      <p id="memory-movimientos">Movimientos: 0</p>
+      <p id="memory-tiempo">Tiempo: 0 s</p>
+    </div>
+
+    <div class="memory-tablero">
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+      <button class="memory-carta"><img src="/memory/reverso.png" alt="Carta" /></button>
+    </div>
+
+    <p id="memory-mensaje">Encuentra las parejas</p>
+    <button id="memory-reiniciar">Reiniciar</button>
+
+    <script type="module" src="/src/memory/memory.js"></script>
+  </body>
+</html>
