@@ -32,3 +32,12 @@ body {
 .memory-acertada {
   border-color: green;
 }
+
+.memory-nivel-activo {
+  font-weight: bold;
+  background-color: #ffd23f;
+}
+
+.oculta {
+  display: none;
+}
